@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "greenline-solar-plus",
+  "name": "solar",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -10,15 +10,11 @@
     {
       "binding": "DB",
       "database_name": "greenline",
-      // Replace with the id printed by: npx wrangler d1 create greenline
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a9b9cd83-685b-4f14-a13d-eb568dcf499a",
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [
-    // Reserved for admin photo uploads (Phase 5). Create with: npx wrangler r2 bucket create greenline-media
-    { "binding": "MEDIA", "bucket_name": "greenline-media" }
-  ],
+  // R2 (binding MEDIA, bucket greenline-media) will be added here for admin photo uploads.
   "vars": {
     // Cloudflare Access: your team domain (e.g. greenline.cloudflareaccess.com) and the
     // Application Audience (AUD) tag of the Access application protecting /admin.
