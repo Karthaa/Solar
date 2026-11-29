@@ -55,7 +55,9 @@ export function validateEnquiry(body: Record<string, unknown>): { ok: true; valu
 const TEST_SECRET_PASS = "1x0000000000000000000000000000000AA";
 
 export async function verifyTurnstile(token: string, secret: string | undefined, ip: string | null) {
-  if (!secret) return false;
+  // No real Turnstile keys yet: the form uses Cloudflare's always-pass test site key,
+  // so accept any token. Once NEXT_PUBLIC_TURNSTILE_SITE_KEY is set, a secret is required.
+  if (!secret) return !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && token.length > 0;
   if (secret === TEST_SECRET_PASS) return token.length > 0;
   const form = new FormData();
   form.append("secret", secret);
