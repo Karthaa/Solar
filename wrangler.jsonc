@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "greenline-solar-plus",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "greenline",
+      // Replace with the id printed by: npx wrangler d1 create greenline
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    // Reserved for admin photo uploads (Phase 5). Create with: npx wrangler r2 bucket create greenline-media
+    { "binding": "MEDIA", "bucket_name": "greenline-media" }
+  ],
+  "vars": {
+    // Cloudflare Access: your team domain (e.g. greenline.cloudflareaccess.com) and the
+    // Application Audience (AUD) tag of the Access application protecting /admin.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  }
+  // Secrets (set with `npx wrangler secret put <NAME>`):
+  //   TURNSTILE_SECRET_KEY  – Turnstile secret for the enquiry form
+  //   IP_HASH_SALT          – any random string, used to hash visitor IPs for rate limiting
+}
