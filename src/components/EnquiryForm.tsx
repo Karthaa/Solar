@@ -243,7 +243,7 @@ export function EnquiryForm({ defaultInterest, sourcePage, compact = false }: { 
         </p>
       )}
       <div className="flex flex-col gap-4 sm:col-span-2">
-        <p className="text-[0.82rem] text-slate">We use your details only to respond to this enquiry. Nothing is sent until you press Send in WhatsApp.</p>
+        <p className="text-[0.82rem] text-slate">We keep your details so we can reply, and use them only for this enquiry. On WhatsApp, the message goes only when you press Send.</p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <button type="submit" name="channel" value="callback" className="btn-outline" disabled={status.kind === "sending"}>
             {status.kind === "sending" ? "Sending…" : "Request a call back"}

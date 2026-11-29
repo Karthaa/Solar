@@ -60,7 +60,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <ul className="mt-8 space-y-3 text-[0.95rem] text-charcoal/80">
               <li>· Your district helps us plan the site visit.</li>
               <li>· Your bill or units used helps us size the system.</li>
-              <li>· Nothing is sent until you press Send in WhatsApp.</li>
+              <li>· On WhatsApp, you check the message and press Send yourself.</li>
             </ul>
           </div>
           <div className="rounded-3xl border border-line bg-white p-6 md:p-10 lg:col-span-8">
