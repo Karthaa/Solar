@@ -6,7 +6,8 @@ import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { ArrowRight, Check } from "@/components/Icons";
 import { ProjectCard } from "@/components/ProjectCard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { projectsForTechnology } from "@/content/projects";
+import { projectsForTechnology, sitePhotos } from "@/content/projects";
+import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { getTechnology, publishedTechnologies } from "@/content/technologies";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
@@ -86,6 +87,18 @@ export default async function TechnologyDetail({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {t.sitePhoto && (
+        <section className="container-x pb-16 md:pb-24">
+          <figure>
+            <div className="relative overflow-hidden rounded-3xl bg-forest-deep">
+              <ProjectPhoto photo={sitePhotos[t.sitePhoto]} fit="contain" sizes="(min-width: 1280px) 1184px, 100vw" />
+              <span className="tag-real absolute left-4 top-4">Real photo</span>
+            </div>
+            <figcaption className="mt-4 text-[0.88rem] text-slate">{sitePhotos[t.sitePhoto].caption}</figcaption>
+          </figure>
+        </section>
+      )}
 
       {t.howItWorks.length > 0 && (
         <section className="border-y border-line bg-stone/50">

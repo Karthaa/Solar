@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/content/projects";
-import { formatDate } from "@/content/projects";
+import { formatDate, placeLabel, shortPlace } from "@/content/projects";
 import { ProjectPhoto } from "./ProjectPhoto";
 import { ArrowRight, Calendar, Pin } from "./Icons";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -17,10 +17,13 @@ export function ProjectCard({ project, priority = false, tall = false }: { proje
           className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
         <span className="tag-real absolute left-4 top-4">Greenline installation</span>
+        {project.sector && (
+          <span className="absolute right-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-[0.75rem] font-semibold text-forest backdrop-blur">{project.sector}</span>
+        )}
       </div>
       <div className="flex flex-1 flex-col pt-5">
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-[0.85rem] text-slate">
-          <span className="inline-flex items-center gap-1.5"><Pin /> {project.locality}, {project.district}</span>
+          <span className="inline-flex items-center gap-1.5"><Pin /> {placeLabel(project)}</span>
           <span className="inline-flex items-center gap-1.5"><Calendar /> {formatDate(project.photoDate)}</span>
         </div>
         <h3 className="mt-2 text-2xl leading-tight text-forest">
@@ -37,7 +40,7 @@ export function ProjectCard({ project, priority = false, tall = false }: { proje
             variant="link"
             className="relative z-10 text-[0.95rem]"
             context={{ kind: "project", title: project.title, locality: project.locality }}
-            label={`Enquire about the ${project.locality} project on WhatsApp`}
+            label={`Enquire about the ${shortPlace(project)} project on WhatsApp`}
           >
             Enquire on WhatsApp
           </WhatsAppButton>

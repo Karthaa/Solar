@@ -5,7 +5,7 @@ import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { ArrowRight, Calendar, Camera, Check, Pin } from "@/components/Icons";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { formatDate, getProject, projects } from "@/content/projects";
+import { formatDate, getProject, largestPhotoUrl, placeLabel, projects, shortPlace } from "@/content/projects";
 import { getTechnology } from "@/content/technologies";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/site";
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const photo = p.photos[0];
   return {
-    title: `${p.title}, ${p.locality}`,
-    description: `${p.summary} A Greenline Solar Plus installation in ${p.address}, ${p.district} district, Kerala.`,
+    title: p.locality ? `${p.title}, ${p.locality}` : p.title,
+    description: `${p.summary} A Greenline Solar Plus installation${p.locality ? ` in ${placeLabel(p)}` : ""}, Kerala.`,
     alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { images: [{ url: `/images/projects/${photo.dir}/${photo.fallback}.jpg`, alt: photo.alt }] },
   };
@@ -38,7 +38,8 @@ export default async function ProjectDetail({ params }: Props) {
   const portrait = photo.height > photo.width;
   const others = projects.filter((x) => x.slug !== p.slug);
   const facts: [string, string][] = [
-    ["Location", `${p.address}, ${p.district} district, Kerala ${p.pin}`],
+    ...(p.client ? ([["Client", p.client]] as [string, string][]) : []),
+    ["Location", p.locality ? [p.address ?? p.locality, p.district && `${p.district} district`, `Kerala${p.pin ? ` ${p.pin}` : ""}`].filter(Boolean).join(", ") : "Details to be added"],
     ["Site photo date", formatDate(p.photoDate)],
     ["System type", p.systemType ?? "Details to be added"],
     ["Capacity", p.capacityKw ? `${p.capacityKw} kW` : "Details to be added"],
@@ -57,25 +58,25 @@ export default async function ProjectDetail({ params }: Props) {
           {
             "@context": "https://schema.org",
             "@type": "ImageObject",
-            contentUrl: `${siteUrl}/images/projects/${photo.dir}/${photo.widths.at(-1)}.webp`,
+            contentUrl: `${siteUrl}${largestPhotoUrl(photo)}`,
             caption: photo.caption,
             description: photo.alt,
             dateCreated: p.photoDate,
-            contentLocation: { "@type": "Place", name: `${p.address}, ${p.district}, Kerala` },
+            ...(p.locality ? { contentLocation: { "@type": "Place", name: `${placeLabel(p)}, Kerala` } } : {}),
             creator: { "@id": `${siteUrl}/#business` },
           },
         ]}
       />
       <section className="container-x pt-10 md:pt-14">
         <nav aria-label="Breadcrumb" className="text-[0.85rem] text-slate">
-          <Link href="/projects" className="hover:text-forest">Projects</Link> <span aria-hidden="true">/</span> {p.locality}
+          <Link href="/projects" className="hover:text-forest">Projects</Link> <span aria-hidden="true">/</span> {shortPlace(p)}
         </nav>
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <span className="tag-real">Genuine Greenline installation</span>
             <h1 className="mt-4 text-[length:var(--text-display-lg)] leading-[1.04] text-forest">{p.title}</h1>
             <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-slate">
-              <span className="inline-flex items-center gap-1.5"><Pin /> {p.address}, {p.district}</span>
+              <span className="inline-flex items-center gap-1.5"><Pin /> {placeLabel(p)}</span>
               <span className="inline-flex items-center gap-1.5"><Calendar /> Photographed {formatDate(p.photoDate)}</span>
             </p>
           </div>
@@ -92,7 +93,7 @@ export default async function ProjectDetail({ params }: Props) {
           </div>
           <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[0.88rem] text-slate">
             <span className="inline-flex items-center gap-2"><Camera className="h-4 w-4 text-leaf" /> {photo.caption}</span>
-            <a href={`/images/projects/${photo.dir}/${photo.widths.at(-1)}.webp`} target="_blank" rel="noopener" className="font-semibold text-forest underline underline-offset-4">
+            <a href={largestPhotoUrl(photo)} target="_blank" rel="noopener" className="font-semibold text-forest underline underline-offset-4">
               View full size
             </a>
           </figcaption>
@@ -155,7 +156,7 @@ export default async function ProjectDetail({ params }: Props) {
                     </span>
                     <span>
                       <span className="block font-display text-lg leading-snug text-forest">{o.title}</span>
-                      <span className="text-[0.85rem] text-slate">{o.locality}, {formatDate(o.photoDate)}</span>
+                      <span className="text-[0.85rem] text-slate">{shortPlace(o)}, {formatDate(o.photoDate)}</span>
                     </span>
                   </Link>
                 </li>

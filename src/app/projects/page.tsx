@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Camera } from "@/components/Icons";
-import { projects } from "@/content/projects";
+import { formatDate, projects } from "@/content/projects";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const dates = projects.map((p) => p.photoDate).sort();
+  const oldest = dates[0];
+  const newest = dates[dates.length - 1];
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }])} />
@@ -25,8 +28,8 @@ export default function ProjectsPage() {
           <div className="lg:col-span-4">
             <p className="flex gap-3 text-[0.98rem] leading-relaxed text-charcoal/75">
               <Camera className="mt-1 h-5 w-5 shrink-0 text-leaf" />
-              Every photo on this page is a genuine Greenline Solar Plus installation. The location and date come from the geo-tagged site
-              camera. No stock or generated images.
+              Every photo on this page is a genuine Greenline Solar Plus installation, photographed on site by our team. The date comes from
+              the site camera's stamp. No stock or generated images.
             </p>
           </div>
         </div>
@@ -37,7 +40,10 @@ export default function ProjectsPage() {
             <ProjectCard key={p.slug} project={p} priority={i === 0} tall={p.photos[0].height > p.photos[0].width} />
           ))}
         </div>
-        <p className="mt-16 max-w-2xl text-[0.95rem] text-slate">More completed projects will be added here as photographs and details are documented.</p>
+        <p className="mt-16 max-w-2xl text-[0.95rem] text-slate">
+          {projects.length} documented installations so far, photographed between {formatDate(oldest)} and {formatDate(newest)}. More completed
+          projects will be added here as photographs and details are documented.
+        </p>
       </section>
       <EnquiryCTA context={{ kind: "project" }} />
     </>

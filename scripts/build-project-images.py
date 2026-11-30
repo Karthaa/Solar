@@ -18,6 +18,9 @@ PHOTOS = {
     "pananchery-rooftop": "pananchery-rooftop-2025-09-23.png",
     "nenmanikkara-inverter": "nenmanikkara-inverter-2025-08-19.png",
 }
+# The Kunnath Clinic, Thiruvallakavu and battery-bank photos arrived as 1152 px WhatsApp JPEGs
+# (assets/originals/WhatsApp Image 2026-11-30 ...). They are already web-sized, so they are served
+# unchanged as public/images/projects/<dir>/1152.jpg (ProjectPhoto format "jpeg").
 WIDTHS = [480, 768, 1080, 1536]
 
 

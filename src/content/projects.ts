@@ -13,6 +13,8 @@ export type ProjectPhoto = {
   widths: number[];
   /** JPEG fallback width */
   fallback: number;
+  /** "jpeg": the srcset uses <width>.jpg files (photos supplied already web-sized). Default WebP. */
+  format?: "webp" | "jpeg";
   alt: string;
   /** CSS object-position for cropped card views, chosen to keep the installation in frame */
   focus: string;
@@ -22,10 +24,15 @@ export type ProjectPhoto = {
 export type Project = {
   slug: string;
   title: string;
-  locality: string;
-  address: string;
-  district: string;
-  pin: string;
+  /** Customer or site name, only when the business has given it. */
+  client?: string;
+  /** Kind of site, e.g. "Clinic". Only when confirmed. */
+  sector?: string;
+  /** Short place name shown on cards. Undefined until confirmed. */
+  locality?: string;
+  address?: string;
+  district?: string;
+  pin?: string;
   /** Date shown on the geo-tagged site photograph (ISO). */
   photoDate: string;
   completedOn?: string;
@@ -37,7 +44,7 @@ export type Project = {
   observed: string[];
   technologies: string[];
   photos: ProjectPhoto[];
-  geo: { lat: number; lng: number };
+  geo?: { lat: number; lng: number };
   featured: boolean;
 };
 
@@ -112,7 +119,106 @@ export const projects: Project[] = [
     geo: { lat: 10.427318, lng: 76.264293 },
     featured: true,
   },
+  {
+    slug: "kunnath-clinic-rooftop-solar",
+    title: "Rooftop solar for Kunnath Clinic",
+    client: "Kunnath Clinic (Dr. Cyril)",
+    sector: "Clinic",
+    photoDate: "2025-01-18",
+    summary: "Two long rows of solar panels on the clinic's sloping roof, photographed by the Greenline team while the installation was under way.",
+    description: [
+      "Greenline Solar Plus installed this rooftop solar system for Dr. Cyril's Kunnath Clinic. The panels sit in two long rows on aluminium rails fixed over the existing sloping roof, so the roof itself stays in place underneath.",
+      "A clear service path runs between the two rows. It gives the team safe access for fixing the last panels, and later makes cleaning and inspection easier.",
+    ],
+    observed: [
+      "Two long rows of solar modules on aluminium mounting rails",
+      "Rails fixed over the existing sloping roof, with a service path between the rows",
+      "Technicians on the roof while the installation was in progress",
+      "Date-stamped site photograph from the Greenline team, 18 January 2025",
+    ],
+    technologies: ["solar-panels"],
+    photos: [
+      {
+        dir: "kunnath-clinic",
+        width: 1152,
+        height: 520,
+        widths: [1152],
+        fallback: 1152,
+        format: "jpeg",
+        alt: "Rooftop solar installation by Greenline Solar Plus at Kunnath Clinic: two long rows of solar panels on aluminium rails over a sloping roof, with technicians at work and coconut palms behind. Site photo dated 18 January 2025.",
+        focus: "45% 60%",
+        caption: "Installation in progress at Kunnath Clinic. Site photo from the Greenline team, 18 January 2025.",
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: "thiruvallakavu-rooftop-solar",
+    title: "Large rooftop solar array at Thiruvallakavu",
+    locality: "Thiruvallakavu",
+    photoDate: "2024-06-17",
+    summary: "A large array of solar panels covering a flat concrete roof at Thiruvallakavu, laid out in neat, evenly spaced rows.",
+    description: [
+      "A large rooftop installation by Greenline: rows of solar panels covering most of a flat concrete roof at Thiruvallakavu.",
+      "The panels are laid out in long, evenly spaced rows on a low mounting frame, so they make good use of the roof area while leaving room at the edges for access and maintenance.",
+    ],
+    observed: [
+      "Many rows of solar modules covering a flat concrete roof",
+      "Panels on a low, evenly aligned mounting frame",
+      "Open area left along the roof edge for access",
+      "Date-stamped site photograph from the Greenline team, 17 June 2024",
+    ],
+    technologies: ["solar-panels"],
+    photos: [
+      {
+        dir: "thiruvallakavu-rooftop",
+        width: 1152,
+        height: 520,
+        widths: [1152],
+        fallback: 1152,
+        format: "jpeg",
+        alt: "Large rooftop solar array by Greenline Solar Plus at Thiruvallakavu: rows of solar panels across a flat concrete roof under an evening sky, with white spires of a nearby building in the background. Site photo dated 17 June 2024.",
+        focus: "40% 70%",
+        caption: "Rooftop array at Thiruvallakavu. Site photo from the Greenline team, 17 June 2024.",
+      },
+    ],
+    featured: true,
+  },
 ];
+
+/**
+ * Real photographs supplied by the business that are not tied to a single project page,
+ * used as genuine reference images on technology pages.
+ */
+export const sitePhotos = {
+  batteryBank: {
+    dir: "battery-bank",
+    width: 1152,
+    height: 520,
+    widths: [1152],
+    fallback: 1152,
+    format: "jpeg",
+    alt: "A bank of Beacon batteries, still in their green packaging, lined up on a concrete floor ready for a battery backup installation. Photo supplied by Greenline Solar Plus, dated 4 May 2022.",
+    focus: "50% 55%",
+    caption: "Batteries ready for a battery backup installation. Photo supplied by Greenline Solar Plus, 4 May 2022.",
+  },
+} satisfies Record<string, ProjectPhoto>;
+
+/** URL of the largest file for a photo (used for "View full size" and structured data). */
+export function largestPhotoUrl(photo: ProjectPhoto) {
+  return `/images/projects/${photo.dir}/${photo.widths.at(-1)}.${photo.format === "jpeg" ? "jpg" : "webp"}`;
+}
+
+/** "Locality, District" when known, otherwise the client name. */
+export function placeLabel(p: Project) {
+  const place = [p.address ?? p.locality, p.district].filter(Boolean).join(", ");
+  return place || p.client || "Kerala";
+}
+
+/** Short label for cards: locality, else client. */
+export function shortPlace(p: Project) {
+  return p.locality ?? p.client ?? "Kerala";
+}
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

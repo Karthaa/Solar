@@ -265,7 +265,7 @@ export default function HomePage() {
       <section className="container-x py-20 md:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeader eyebrow="Selected projects" title="Recent installations, photographed on site">
-            Real Greenline work, with the location and date recorded by the site camera. No stock photos.
+            Real Greenline work, from terraces to a clinic roof, photographed on site by our team. No stock photos.
           </SectionHeader>
           <Link href="/projects" className="link-arrow shrink-0">
             All projects <ArrowRight />
@@ -330,7 +330,7 @@ export default function HomePage() {
             {[
               ["Local and reachable", "Based in Pudukkad, Thrissur, with two phone lines that both take calls and WhatsApp messages."],
               ["The complete system", "Panels, inverters, batteries, water heaters, distribution boxes and lightning protection from one team."],
-              ["Work you can see", "Our project photos are genuine, geo-tagged site photographs of installations we completed."],
+              ["Work you can see", "Our project photos are genuine, date-stamped site photographs of installations we completed."],
               ["Honest advice", "We explain what a system can and cannot do, including the limits of on-grid during power cuts, before you decide."],
             ].map(([t, d]) => (
               <div key={t} className="border-t-2 border-forest pt-6">

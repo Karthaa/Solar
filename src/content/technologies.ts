@@ -26,6 +26,8 @@ export type Technology = {
   whoBenefits: string[];
   goodToKnow?: string[];
   equipment?: string[];
+  /** Key of a real reference photo in sitePhotos (content/projects.ts). */
+  sitePhoto?: "batteryBank";
   enquiryLabel: string;
 };
 
@@ -71,6 +73,7 @@ export const technologies: Technology[] = [
     published: true,
     featured: true,
     diagram: "off-grid",
+    sitePhoto: "batteryBank",
     whatItIs: [
       "An off-grid system stores solar energy in batteries and powers your loads without depending on KSEB supply.",
       "It suits sites where the grid is absent or unreliable, and essential loads that must keep running through power cuts.",
@@ -99,6 +102,7 @@ export const technologies: Technology[] = [
     published: true,
     featured: true,
     diagram: "hybrid",
+    sitePhoto: "batteryBank",
     whatItIs: [
       "A hybrid system combines the bill savings of on-grid solar with the backup of a battery. A hybrid inverter manages three sources at once: the panels, the battery and the KSEB grid.",
       "It answers the most common problem with on-grid solar in Kerala: an on-grid system switches off during a power cut, but a hybrid system keeps your chosen loads running from the battery.",
@@ -137,6 +141,7 @@ export const technologies: Technology[] = [
     published: true,
     featured: true,
     diagram: "battery",
+    sitePhoto: "batteryBank",
     whatItIs: [
       "A battery energy storage system (BESS) stores the energy your panels produce so it can be used after sunset or during a power cut. It is the storage half of every off-grid and hybrid system.",
       "Solar duty is different from ordinary inverter backup: the battery is charged every day from a variable source, so it needs to tolerate regular deep cycling.",

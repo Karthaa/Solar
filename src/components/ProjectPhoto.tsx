@@ -12,10 +12,11 @@ type Props = {
 /** Responsive <picture> for genuine project photographs: WebP srcset with a JPEG fallback. */
 export function ProjectPhoto({ photo, sizes, className = "", fit = "cover", priority = false }: Props) {
   const base = `/images/projects/${photo.dir}`;
-  const srcSet = photo.widths.map((w) => `${base}/${w}.webp ${w}w`).join(", ");
+  const ext = photo.format === "jpeg" ? "jpg" : "webp";
+  const srcSet = photo.widths.map((w) => `${base}/${w}.${ext} ${w}w`).join(", ");
   return (
     <picture>
-      <source type="image/webp" srcSet={srcSet} sizes={sizes} />
+      <source type={photo.format === "jpeg" ? "image/jpeg" : "image/webp"} srcSet={srcSet} sizes={sizes} />
       <img
         src={`${base}/${photo.fallback}.jpg`}
         alt={photo.alt}
