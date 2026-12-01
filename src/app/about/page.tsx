@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { ArrowRight } from "@/components/Icons";
-import { company, locations } from "@/content/company";
+import { company, locations, yearsInBusiness } from "@/content/company";
 import { publishedTechnologies } from "@/content/technologies";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
@@ -20,12 +20,13 @@ export default function AboutPage() {
       <section className="border-b border-line">
         <div className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow">About us</p>
+            <p className="eyebrow">About us · Since {company.foundedYear}</p>
             <h1 className="mt-4 text-[length:var(--text-display-xl)] leading-[1.02] text-forest">Solar, done the way we would want it at home.</h1>
           </div>
           <div className="prose-body text-lg leading-relaxed text-charcoal/80 lg:col-span-5 lg:pt-4">
             <p>
-              {company.name} is a solar installation and equipment business. Our head office is at Highline Tower on Hospital Road, Pudukkad,
+              {company.name} has been a solar installation and equipment business since {company.foundedYear}, with{" "}
+              {yearsInBusiness} years of experience in solar. Our head office is at Highline Tower on Hospital Road, Pudukkad,
               in Thrissur district, and we have a branch at Kannadi in Palakkad.
             </p>
             <p>We work with homes, shops, institutions and farms across Kerala, from the first site visit to the finished installation.</p>

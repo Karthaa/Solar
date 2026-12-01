@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Greenline Solar Plus",
   },
   description:
-    "Greenline Solar Plus designs and installs on-grid and off-grid solar systems, inverters, batteries, solar water heaters and lightning protection for homes and businesses across Kerala. Based in Pudukkad, Thrissur.",
+    "Since 2011, Greenline Solar Plus has designed and installed on-grid and off-grid solar systems, inverters, batteries, solar water heaters and lightning protection for homes and businesses across Kerala. Based in Pudukkad, Thrissur.",
   applicationName: "Greenline Solar Plus",
   keywords: [
     "solar installation Kerala",

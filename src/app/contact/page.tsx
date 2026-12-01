@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { ArrowRight, Phone, Pin } from "@/components/Icons";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { company, directionsUrl, locations, mapEmbedUrl, telHref } from "@/content/company";
+import { company, directionsUrl, locations, mapEmbedUrl, telHref, whatsappPhones } from "@/content/company";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Contact Greenline Solar Plus: call, WhatsApp or visit",
   description:
-    "Call or WhatsApp Greenline Solar Plus on +91 95671 35014 or +91 99954 52299. Visit our head office at Highline Tower, Hospital Road, Pudukkad, Thrissur, or our Kannadi branch in Palakkad.",
+    "Call or WhatsApp Greenline Solar Plus on +91 95671 35014 or +91 99954 52299, or call +91 97454 23113. Solar installers since 2011. Visit our head office at Highline Tower, Hospital Road, Pudukkad, Thrissur, or our Kannadi branch in Palakkad.",
   alternates: { canonical: "/contact" },
 };
 
@@ -39,7 +39,9 @@ export default async function ContactPage({ searchParams }: Props) {
                 </a>
               ))}
             </div>
-            <p className="text-[0.85rem] text-paper/60">Both numbers take calls and WhatsApp messages.</p>
+            <p className="text-[0.85rem] text-paper/60">
+              All numbers take calls. {whatsappPhones.map((p) => p.display).join(" and ")} also take WhatsApp messages.
+            </p>
             <p className="text-[0.85rem] text-paper/70">
               Prefer email?{" "}
               <a href={`mailto:${company.email}?subject=${encodeURIComponent("Solar enquiry from the website")}`} className="font-semibold text-paper underline underline-offset-4">

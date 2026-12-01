@@ -10,8 +10,9 @@ export const localBusiness = {
   "@type": "LocalBusiness",
   "@id": `${siteUrl}/#business`,
   name: company.name,
+  foundingDate: String(company.foundedYear),
   description:
-    "Solar installation and equipment dealership in Pudukkad, Thrissur. On-grid and off-grid solar plants, solar panels, inverters, inverter batteries, solar water heaters, lightning arresters and solar garden lamps across Kerala.",
+    "Solar installation and equipment dealership in Pudukkad, Thrissur, since 2011. On-grid and off-grid solar plants, solar panels, inverters, inverter batteries, solar water heaters, lightning arresters and solar garden lamps across Kerala.",
   url: siteUrl,
   image: `${siteUrl}/og-image.jpg`,
   logo: `${siteUrl}/brand/greenline-logo.png`,

@@ -1,11 +1,12 @@
 /**
  * Verified business facts. Everything here came from the business owner.
- * Do not add claims (years in business, certifications, dealership status, numbers of installations)
- * until the business confirms them in writing.
+ * Do not add claims (certifications, dealership status, numbers of installations) until the business confirms them.
+ * Founding year 2011 confirmed by the business on 1 December 2026.
  */
 export const company = {
   name: "Greenline Solar Plus",
   contactPerson: "Naveenkumar T.",
+  foundedYear: 2011,
   address: {
     line1: "Highline Tower, Hospital Road",
     locality: "Pudukkad",
@@ -19,6 +20,8 @@ export const company = {
   phones: [
     { display: "+91 95671 35014", e164: "+919567135014", whatsapp: true },
     { display: "+91 99954 52299", e164: "+919995452299", whatsapp: true },
+    // Added 1 December 2026. WhatsApp on this number not confirmed yet, so it is shown as a call line.
+    { display: "+91 97454 23113", e164: "+919745423113", whatsapp: false },
   ],
   businessModel: "Solar installation and equipment dealership",
   /** Secondary contact. WhatsApp is the preferred channel. */
@@ -26,6 +29,12 @@ export const company = {
 } as const;
 
 export const primaryPhone = company.phones[0];
+
+/** Whole years since the business started, worked out when the site is built. */
+export const yearsInBusiness = new Date().getFullYear() - company.foundedYear;
+
+/** Numbers that also take WhatsApp messages. */
+export const whatsappPhones = company.phones.filter((p) => p.whatsapp);
 
 export type Location = {
   id: string;

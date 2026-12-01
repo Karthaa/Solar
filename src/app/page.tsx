@@ -6,7 +6,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectPhoto } from "@/components/ProjectPhoto";
 import { SectionHeader } from "@/components/SectionHeader";
-import { brands, company, telHref } from "@/content/company";
+import { brands, company, telHref, yearsInBusiness } from "@/content/company";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { formatDate, projects } from "@/content/projects";
 import { publishedTechnologies } from "@/content/technologies";
@@ -27,12 +27,12 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-forest text-paper">
         <div className="container-x grid gap-12 pb-16 pt-14 md:pt-20 lg:grid-cols-12 lg:gap-16 lg:pb-24">
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="eyebrow !text-sprout">Solar installation · Pudukkad, Thrissur</p>
+            <p className="eyebrow !text-sprout">Since {company.foundedYear} · Solar installation · Pudukkad, Thrissur</p>
             <h1 className="mt-5 text-[length:var(--text-display-xl)] leading-[1.02]">
               Solar power, engineered for Kerala homes and businesses.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 md:text-xl">
-              We design, supply and install on-grid and off-grid solar plants, inverters, batteries, solar water heaters and lightning
+              For {yearsInBusiness} years we have designed, supplied and installed on-grid and off-grid solar plants, inverters, batteries, solar water heaters and lightning
               protection, sized to your roof, your load and Kerala&apos;s weather.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -55,6 +55,11 @@ export default function HomePage() {
                   className="transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
+              <div className="absolute right-4 top-4 flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 border-sprout/70 bg-forest/90 text-center text-paper shadow-lg backdrop-blur sm:h-28 sm:w-28">
+                <span className="font-display text-3xl leading-none sm:text-4xl">{yearsInBusiness}+</span>
+                <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-sprout">years</span>
+                <span className="text-[0.62rem] uppercase tracking-[0.14em] text-paper/70">since {company.foundedYear}</span>
+              </div>
               <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-paper p-4 text-charcoal shadow-lg sm:inset-x-4 sm:bottom-4">
                 <span className="tag-real">Our work</span>
                 <p className="mt-2 font-display text-lg leading-snug text-forest">{hero.title}</p>
@@ -69,10 +74,10 @@ export default function HomePage() {
         <div className="border-t border-paper/10">
           <dl className="container-x grid grid-cols-2 gap-y-6 py-7 text-[0.92rem] md:grid-cols-4">
             {[
+              ["Experience", `Since ${company.foundedYear}, ${yearsInBusiness}+ years`],
               ["Based in", "Pudukkad, Thrissur"],
               ["Service area", "Across Kerala"],
               ["What we do", "Supply and installation"],
-              ["Reach us", "Call or WhatsApp, both lines"],
             ].map(([k, v]) => (
               <div key={k} className="pr-4">
                 <dt className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-sprout/80">{k}</dt>
@@ -88,12 +93,12 @@ export default function HomePage() {
         <div className="lg:col-span-5">
           <p className="eyebrow">About Greenline</p>
           <h2 className="mt-3 text-[length:var(--text-display-md)] leading-tight text-forest">
-            A solar technology partner from Thrissur, working across Kerala.
+            A solar technology partner from Thrissur since {company.foundedYear}, working across Kerala.
           </h2>
         </div>
         <div className="prose-body text-lg leading-relaxed text-charcoal/80 lg:col-span-6 lg:col-start-7">
           <p>
-            {company.name} is a solar installation and equipment business based at Highline Tower, Pudukkad. We help homes, shops,
+            Since {company.foundedYear}, {company.name} has been a solar installation and equipment business, based at Highline Tower, Pudukkad. We help homes, shops,
             institutions and farms move to solar with systems that suit the site: grid-connected plants that cut electricity bills,
             and battery-backed systems that keep power on when the grid fails.
           </p>
@@ -328,7 +333,7 @@ export default function HomePage() {
           <SectionHeader eyebrow="Why Greenline" title="Straightforward solar, done properly" />
           <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Local and reachable", "Based in Pudukkad, Thrissur, with two phone lines that both take calls and WhatsApp messages."],
+              [`Experienced since ${company.foundedYear}`, `${yearsInBusiness} years of solar work across Kerala, from our head office in Pudukkad and our branch at Kannadi.`],
               ["The complete system", "Panels, inverters, batteries, water heaters, distribution boxes and lightning protection from one team."],
               ["Work you can see", "Our project photos are genuine, date-stamped site photographs of installations we completed."],
               ["Honest advice", "We explain what a system can and cannot do, including the limits of on-grid during power cuts, before you decide."],

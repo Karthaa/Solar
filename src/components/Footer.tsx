@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { company, directionsUrl, locations, telHref } from "@/content/company";
+import { company, directionsUrl, locations, telHref, yearsInBusiness } from "@/content/company";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { publishedTechnologies } from "@/content/technologies";
 import { nav } from "@/lib/site";
@@ -12,7 +12,10 @@ export function Footer() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo light className="h-20" />
-          <p className="mt-6 max-w-xs text-[0.95rem] leading-relaxed">
+          <p className="mt-6 inline-flex items-center rounded-full border border-sprout/40 px-3 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-sprout">
+            Since {company.foundedYear} · {yearsInBusiness}+ years
+          </p>
+          <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed">
             Solar installation and equipment supply from Pudukkad, Thrissur, for homes and businesses across Kerala.
           </p>
         </div>
